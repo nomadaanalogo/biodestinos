@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CONTACT_EMAIL, RNT_NUMBER } from "../consts";
+
+// Placeholder: texto genérico basado en la estructura del sitio original.
+// Debe ser revisado por un abogado antes de publicarse.
+const sections = [
+  {
+    title: "1. Cumplimiento normativo",
+    body: "Esta política de tratamiento de datos personales se rige por la Ley 1581 de 2012 y el Decreto 1377 de 2013 de la República de Colombia.",
+  },
+  {
+    title: "2. Responsable del tratamiento",
+    body: `Biodestinos (RNT: ${RNT_NUMBER}), con domicilio en Palmira, Valle del Cauca, es responsable del tratamiento de los datos personales recolectados. Contacto: ${CONTACT_EMAIL}.`,
+  },
+  {
+    title: "3. Datos que recolectamos",
+    body: "Podemos recolectar nombre, número de identificación, teléfono, correo electrónico y preferencias de viaje suministradas voluntariamente por el usuario.",
+  },
+  {
+    title: "4. Finalidad del tratamiento",
+    body: "Los datos se usan para: gestión del servicio, atención al cliente, comunicaciones relacionadas con el viaje, seguimiento comercial y cumplimiento de obligaciones legales.",
+  },
+  {
+    title: "5. Derechos del titular",
+    body: "El titular de los datos tiene derecho a conocer, actualizar, rectificar y solicitar la supresión de sus datos personales en cualquier momento.",
+  },
+  {
+    title: "6. Seguridad de la información",
+    body: `Para ejercer tus derechos sobre tus datos personales, puedes escribirnos a ${CONTACT_EMAIL}.`,
+  },
+  {
+    title: "7. Uso de datos web",
+    body: "La información recolectada a través del sitio web se usa únicamente para los fines aquí descritos.",
+  },
+  {
+    title: "8. Vigencia",
+    body: "Esta política rige desde su publicación y puede ser modificada; los cambios se notificarán a través de este mismo sitio.",
+  },
+  {
+    title: "9. Autorización de imagen y contenido audiovisual",
+    body: "El uso de fotografías o video de los viajeros requiere autorización expresa en los documentos contractuales correspondientes.",
+  },
+];
+---
+
+<Layout title="Política de privacidad" description="Política de tratamiento de datos personales de Biodestinos.">
+  <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
+    <h1 class="font-display text-4xl text-forest-900 sm:text-5xl">Política de privacidad</h1>
+    <p class="mt-4 text-xs font-medium uppercase tracking-wide text-water-600">
+      Contenido de referencia — pendiente de revisión legal antes de publicarse
+    </p>
+
+    <div class="mt-10 space-y-8">
+      {
+        sections.map((section) => (
+          <div>
+            <h2 class="font-display text-lg text-forest-800">{section.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700/80">{section.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

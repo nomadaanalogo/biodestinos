@@ -1,0 +1,55 @@
+---
+import Icon from "./Icon.astro";
+import SectionWave from "./SectionWave.astro";
+import PaperTexture from "./PaperTexture.astro";
+---
+
+<SectionWave from="bg-sand-50" to="text-water-50" />
+
+<section class="relative overflow-hidden bg-water-50">
+  <PaperTexture />
+  <div class="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-2 md:items-center">
+    <div class="relative">
+      <img
+        src="/daniela.jpg"
+        alt="Daniela, fundadora de Biodestinos, en la selva"
+        class="aspect-4/5 w-full rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg object-cover object-[20%_15%]"
+      />
+      <div class="absolute -bottom-5 -right-5 flex h-16 w-16 items-center justify-center rounded-full bg-forest-600 text-white shadow-lg">
+        <Icon name="leaf" class="h-7 w-7" />
+      </div>
+    </div>
+    <div>
+      <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-water-600">
+        <Icon name="compass" class="h-4 w-4" />
+        Quién está detrás
+      </p>
+      <h2 class="mt-3 font-display text-3xl text-forest-900">Por qué existe Biodestinos</h2>
+      <p class="mt-4 text-sm leading-relaxed text-ink-700/80">
+        Todo empezó con Dani, bióloga en formación, diseñando viajes y recorriendo bosques secos,
+        húmedos, páramos, selvas, el Caribe y la Amazonía colombiana.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-700/80">
+        En el camino aprendió algo que hoy es la razón de ser de Biodestinos: no es lo mismo
+        recorrer un lugar que entenderlo. Y sin entenderlo, es difícil que te importe cuidarlo.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-700/80">
+        Esa idea se convirtió en un equipo: hoy trabajamos con guías y operadores locales expertos
+        en cada territorio, para que cada experiencia tenga el mismo filtro: que aprendas algo
+        real del lugar que visitas.
+      </p>
+      <p class="mt-4 text-sm font-semibold leading-relaxed text-forest-800">
+        Nada de itinerarios genéricos. Viajes que te dejan viendo Colombia distinto.
+      </p>
+      <a
+        href="/experiencias"
+        class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-forest-700"
+      >
+        Conoce cómo armamos cada viaje
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<SectionWave from="bg-water-50" to="text-sand-50" flip />

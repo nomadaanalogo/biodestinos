@@ -1,0 +1,178 @@
+---
+import Icon from "./Icon.astro";
+import SectionWave from "./SectionWave.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { whatsappLink } from "../consts";
+
+const facts = [
+  {
+    text: "Cada año las ballenas jorobadas viajan más de 8.000 km desde la Antártida hasta el Pacífico Colombiano para reproducirse y tener sus crías en las aguas cálidas.",
+    image: "/hero/hero-ballena.jpg",
+    alt: "Ballena jorobada saltando en el Pacífico",
+  },
+  {
+    text: "Más de 14.000 flamencos rosados llegan cada año al Santuario Los Flamencos en La Guajira, volando desde Venezuela y Bonaire a más de 80 km/h para alimentarse en sus lagunas de aguas poco profundas.",
+    image: "/hero/hero-flamencos.jpg",
+    alt: "Bandada de flamencos rosados volando",
+  },
+  {
+    text: "En los ríos que rodean Leticia habita el delfín rosado, el delfín de agua dulce más grande del mundo, capaz de medir 2,5 metros y de cambiar su color de gris a rosa intenso con la edad.",
+    image: "/hero/hero-delfin.jpg",
+    alt: "Delfín rosado del Amazonas asomando en el río",
+  },
+];
+
+const whatsappMessage = "Hola, vengo de la página web y quiero información de sus planes turísticos.";
+---
+
+<section class="relative overflow-hidden bg-forest-900">
+  <div class="absolute inset-0" aria-hidden="true">
+    {
+      facts.map((f, i) => (
+        <img
+          src={f.image}
+          alt={f.alt}
+          data-hero-bg={i}
+          class:list={["hero-bg-img", i === 0 && "is-active"]}
+        />
+      ))
+    }
+  </div>
+  <div class="absolute inset-0 bg-linear-to-r from-black/75 via-black/45 to-black/10"></div>
+
+  <div
+    class="relative flex min-h-125 max-w-3xl flex-col items-start justify-center px-4 py-16 text-left sm:min-h-135 sm:px-6 sm:py-20 md:min-h-145 md:px-10 lg:px-16"
+  >
+    <span
+      class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-sand-100 backdrop-blur-sm"
+    >
+      <Icon name="leaf" class="h-3.5 w-3.5" />
+      Cupos abiertos todo el año
+    </span>
+
+    <h1 class="mt-6 font-display text-xl leading-snug text-white sm:text-2xl md:text-3xl">
+      Colombia está llena de historias así, en cada uno de sus ecosistemas. Te llevamos a vivirlas
+      en sus diferentes regiones naturales.
+    </h1>
+
+    <p class="mt-6 min-h-24 text-base leading-relaxed text-sand-100/90 sm:min-h-16 sm:text-lg">
+      <span data-hero-fact>{facts[0].text}</span>
+    </p>
+
+    <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a
+        href="/experiencias"
+        class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-forest-800 transition-all hover:-translate-y-0.5 hover:bg-sand-100"
+      >
+        Ver experiencias
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+      <a
+        href={whatsappLink(whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+      >
+        <WhatsAppIcon class="h-4 w-4" />
+        Reservar por WhatsApp
+      </a>
+    </div>
+
+    <p class="mt-6 text-xs text-sand-100/70">
+      Cupos limitados por salida · Planes a medida · Impacto directo en comunidades locales
+    </p>
+  </div>
+
+  <p class="absolute bottom-2 right-3 z-10 text-[0.65rem] text-white/40">
+    Foto ballena: Gillfoto · Foto delfín: Nortondefeis — Wikimedia Commons (CC BY-SA)
+  </p>
+
+  <SectionWave from="bg-transparent" to="text-sand-50" class="relative" />
+</section>
+
+<style>
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  .hero-bg-img.is-active {
+    opacity: 1;
+  }
+
+  @media (max-width: 639px) {
+    .hero-bg-img[data-hero-bg="0"] {
+      object-position: center 78%;
+      transform: scale(1.4);
+    }
+  }
+
+  [data-hero-fact] {
+    display: inline-block;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transform: translateY(0);
+    opacity: 1;
+  }
+  [data-hero-fact].is-out {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  [data-hero-fact].is-in-start {
+    transition: none;
+    transform: translateY(14px);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg-img {
+      transition: none;
+    }
+    [data-hero-fact] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const facts = [
+    "Cada año las ballenas jorobadas viajan más de 8.000 km desde la Antártida hasta el Pacífico Colombiano para reproducirse y tener sus crías en las aguas cálidas.",
+    "Más de 14.000 flamencos rosados llegan cada año al Santuario Los Flamencos en La Guajira, volando desde Venezuela y Bonaire a más de 80 km/h para alimentarse en sus lagunas de aguas poco profundas.",
+    "En los ríos que rodean Leticia habita el delfín rosado, el delfín de agua dulce más grande del mundo, capaz de medir 2,5 metros y de cambiar su color de gris a rosa intenso con la edad.",
+  ];
+
+  const target = document.querySelector<HTMLSpanElement>("[data-hero-fact]");
+  const bgImages = document.querySelectorAll<HTMLImageElement>("[data-hero-bg]");
+
+  if (target) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion) {
+      const DISPLAY_MS = 6500;
+      const TRANSITION_MS = 600;
+
+      let factIndex = 0;
+
+      setInterval(() => {
+        target.classList.add("is-out");
+
+        setTimeout(() => {
+          factIndex = (factIndex + 1) % facts.length;
+          target.textContent = facts[factIndex];
+
+          bgImages.forEach((img) => {
+            img.classList.toggle("is-active", img.dataset.heroBg === String(factIndex));
+          });
+
+          target.classList.remove("is-out");
+          target.classList.add("is-in-start");
+          void target.offsetWidth; // fuerza reflow para reiniciar la transición
+          target.classList.remove("is-in-start");
+        }, TRANSITION_MS);
+      }, DISPLAY_MS);
+    }
+  }
+</script>

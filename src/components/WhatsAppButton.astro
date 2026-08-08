@@ -1,0 +1,31 @@
+---
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: "solid" | "outline";
+  class?: string;
+}
+
+const { href, label, variant = "solid", class: className = "" } = Astro.props;
+
+const styles =
+  variant === "solid"
+    ? "bg-forest-600 text-white hover:bg-forest-700"
+    : "border border-forest-600 text-forest-700 hover:bg-forest-50";
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors",
+    styles,
+    className,
+  ]}
+>
+  <WhatsAppIcon class="h-4 w-4" />
+  {label}
+</a>

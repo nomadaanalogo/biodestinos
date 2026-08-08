@@ -1,0 +1,41 @@
+---
+import PlaceholderImage from "./PlaceholderImage.astro";
+import SectionWave from "./SectionWave.astro";
+import Icon from "./Icon.astro";
+import PaperTexture from "./PaperTexture.astro";
+
+const count = 7;
+const rotations = ["-rotate-2", "rotate-1", "rotate-2", "-rotate-1", "rotate-2", "-rotate-2", "rotate-1"];
+---
+
+<SectionWave from="bg-sand-50" to="text-forest-50" />
+
+<section class="relative overflow-hidden bg-forest-50">
+  <PaperTexture />
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="flex flex-col items-center text-center">
+      <div class="flex h-11 w-11 items-center justify-center rounded-full bg-forest-600 text-white">
+        <Icon name="users" class="h-5 w-5" />
+      </div>
+      <h2 class="mt-4 font-display text-3xl text-forest-900">Lo que dicen nuestros viajeros amigos</h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-4 md:grid-cols-7">
+      {
+        Array.from({ length: count }).map((_, i) => (
+          <div class:list={["transition-transform duration-300 hover:rotate-0 hover:scale-105", rotations[i]]}>
+            <PlaceholderImage
+              label={`Testimonio ${i + 1}`}
+              aspect="1/1"
+              variant={i % 3 === 0 ? "forest" : i % 3 === 1 ? "water" : "sand"}
+              shape="square"
+              class="shadow-md"
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<SectionWave from="bg-forest-50" to="text-sand-50" flip />

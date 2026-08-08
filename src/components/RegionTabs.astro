@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from "astro:content";
+import DestinationCard from "./DestinationCard.astro";
+import Icon from "./Icon.astro";
+import { REGION_LABELS } from "../consts";
+
+interface Props {
+  groups: { region: string; destinations: CollectionEntry<"destinations">[] }[];
+}
+
+const { groups } = Astro.props;
+
+const regionIcons: Record<string, "wave" | "tree" | "sun"> = {
+  pacifico: "wave",
+  amazonas: "tree",
+  caribe: "sun",
+};
+---
+
+<div class="region-tabs">
+  <div class="flex flex-wrap justify-center gap-3" role="tablist" aria-label="Regiones de Colombia">
+    {
+      groups.map((g, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-btn-${g.region}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          aria-controls={`tab-panel-${g.region}`}
+          data-tab-target={g.region}
+          class:list={[
+            "tab-btn flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-semibold transition-all",
+            i === 0
+              ? "border-forest-600 bg-forest-600 text-white shadow-sm"
+              : "border-sand-300 bg-white text-ink-700 hover:border-forest-400 hover:-translate-y-0.5",
+          ]}
+        >
+          <Icon name={regionIcons[g.region] ?? "compass"} class="h-4 w-4" />
+          {REGION_LABELS[g.region] ?? g.region}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="mt-10">
+    {
+      groups.map((g, i) => (
+        <div
+          id={`tab-panel-${g.region}`}
+          role="tabpanel"
+          aria-labelledby={`tab-btn-${g.region}`}
+          data-tab-panel={g.region}
+          hidden={i !== 0}
+          class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"
+        >
+          {g.destinations.map((destination) => (
+            <DestinationCard destination={destination} />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-tab-target]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-tab-panel]");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tabTarget;
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== target;
+      });
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-selected", String(active));
+        b.classList.toggle("border-forest-600", active);
+        b.classList.toggle("bg-forest-600", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("shadow-sm", active);
+        b.classList.toggle("border-sand-300", !active);
+        b.classList.toggle("bg-white", !active);
+        b.classList.toggle("text-ink-700", !active);
+      });
+    });
+  });
+</script>

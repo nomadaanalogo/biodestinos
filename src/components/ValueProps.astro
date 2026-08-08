@@ -1,0 +1,48 @@
+---
+import Icon from "./Icon.astro";
+import PaperTexture from "./PaperTexture.astro";
+
+const values = [
+  {
+    icon: "binoculars" as const,
+    title: "Aprendes algo real",
+    body: "No es solo mirar el paisaje. Es entender por qué ese manglar existe, por qué el río cambia de forma cada año, por qué esa especie solo vive ahí. Vuelves sabiendo algo que antes no sabías.",
+  },
+  {
+    icon: "leaf" as const,
+    title: "Tu viaje deja huella (de las buenas)",
+    body: "Trabajamos con comunidades y operadores locales de cada territorio. Cuando viajas con nosotros, ese dinero se queda ahí, cuidando lo que viniste a ver.",
+  },
+  {
+    icon: "compass" as const,
+    title: "Nada de fila ni de bandera",
+    body: "Grupos pequeños, planes que se adaptan a ti (no al revés), lejos del circuito turístico de siempre.",
+  },
+];
+---
+
+<section class="relative overflow-hidden">
+  <PaperTexture />
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="grid gap-8 sm:grid-cols-3">
+    {
+      values.map((v, i) => (
+        <div
+          class:list={[
+            "group relative overflow-hidden bg-forest-600 p-7 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-forest-900/20",
+            i === 1
+              ? "rounded-tl-lg rounded-br-lg rounded-tr-[2.5rem] rounded-bl-[2.5rem]"
+              : "rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg",
+          ]}
+        >
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white">
+            <Icon name={v.icon} class="h-6 w-6" />
+          </div>
+          <h3 class="mt-5 font-display text-lg text-white">{v.title.toUpperCase()}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/85">{v.body}</p>
+        </div>
+      ))
+    }
+    </div>
+  </div>
+</section>

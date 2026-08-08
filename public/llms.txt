@@ -1,0 +1,27 @@
+# Biodestinos
+
+> Agencia de viajes de naturaleza en Colombia, con sede en Palmira, Valle del Cauca, y posicionamiento a nivel nacional (Bogotá, Cali, Palmira, Ibagué, Pereira y el resto del país). Diseña experiencias en el Pacífico, el Amazonas y el Caribe colombianos basadas en entender los ecosistemas que se visitan, no solo recorrerlos: grupos pequeños, guías y operadores locales, e impacto directo en las comunidades del territorio.
+
+Biodestinos ofrece dos modalidades: experiencias a medida (diseñadas según el tiempo e intereses del viajero) y salidas grupales en fechas fijas. El contacto principal es WhatsApp. La empresa tiene Registro Nacional de Turismo (RNT) vigente.
+
+## Destinos
+
+- [Laboratorio vivo del Pacífico — Bahía Málaga, Valle del Cauca](https://biodestinos.com/destinos/bahia-malaga/): Avistamiento de ballenas jorobadas (julio-octubre, 500-700 ballenas), manglares de hasta 40m, itinerario día a día, precios por temporada.
+- [Ritmos de la vida en la selva — Leticia, Amazonas](https://biodestinos.com/destinos/leticia/): Triple frontera (Colombia, Brasil, Perú), navegación por el río Amazonas, delfines rosados, itinerario de 4 a 6 días, precios por plan.
+- [Guardería marina del Pacífico — Bahía Solano, Chocó](https://biodestinos.com/destinos/bahia-solano/): Refugio oceánico para ballenas y tortugas marinas.
+- [Esponja hídrica del Pacífico — Nuquí, Chocó](https://biodestinos.com/destinos/nuqui/): Selva húmeda tropical, una de las zonas más lluviosas del planeta.
+- [Transición entre ecosistemas — Mocoa, Putumayo](https://biodestinos.com/destinos/mocoa-putumayo/): Piedemonte amazónico, más de 1.000 especies de aves.
+- [Sistema de vida adaptado al extremo — Guajira Alta, La Guajira](https://biodestinos.com/destinos/guajira-alta/): Contraste entre desierto y mar.
+- [Riohacha, a tu ritmo — La Guajira](https://biodestinos.com/destinos/riohacha/): Experiencia a medida en el Caribe colombiano.
+
+## Páginas
+
+- [Inicio](https://biodestinos.com/): Presentación general, propuesta de valor y destinos destacados.
+- [Experiencias](https://biodestinos.com/experiencias/): Todos los destinos agrupados por región (Pacífico, Amazonas, Caribe).
+- [Aprende con Biodestinos](https://biodestinos.com/aprende/): Cartillas educativas gratuitas sobre los ecosistemas de Colombia.
+- [Preguntas frecuentes](https://biodestinos.com/preguntas-frecuentes/): Quién guía los viajes, precios frente a tours tradicionales, pagos, cancelaciones y cómo reservar.
+- [Contacto](https://biodestinos.com/contacto/): WhatsApp y otros canales de contacto.
+
+## Optional
+
+- [Política de privacidad](https://biodestinos.com/legal/)

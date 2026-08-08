@@ -1,0 +1,45 @@
+---
+import PlaceholderImage from "./PlaceholderImage.astro";
+import LeafVeinPattern from "./LeafVeinPattern.astro";
+import Icon from "./Icon.astro";
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+  <div class="relative grid overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-2xl rounded-bl-2xl bg-water-700 md:grid-cols-2 md:items-center">
+    <LeafVeinPattern class="text-white/10" />
+
+    <div class="relative p-8 sm:p-12">
+      <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white">
+        <Icon name="download" class="h-5 w-5" />
+      </div>
+      <h2 class="mt-5 font-display text-2xl text-white sm:text-3xl">
+        ¿Sabes qué hay realmente detrás del paisaje que vas a visitar?
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-water-50/90">
+        Descarga gratis nuestras cartillas y empieza a ver Colombia distinto.
+      </p>
+      <p class="mt-5 text-sm font-semibold uppercase tracking-wide text-white">
+        Colombia: sistemas que sostienen la vida
+      </p>
+      <p class="mt-2 text-sm leading-relaxed text-water-50/90">
+        Antes de tu próximo viaje, entérate de lo que las guías turísticas no cuentan: cómo
+        funciona de verdad el ecosistema que vas a pisar. Sin rutas ni recomendaciones de
+        restaurantes — solo lo que hace que ese lugar sea único, y por qué vale la pena cuidarlo.
+      </p>
+      <a
+        href="/aprende"
+        class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-water-800 transition-all hover:-translate-y-0.5 hover:bg-sand-100"
+      >
+        Descargar cartilla gratis
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+    <PlaceholderImage
+      label="Foto: paisaje representativo de las regiones de Colombia"
+      aspect="4/3"
+      variant="water"
+      shape="none"
+      class="relative h-full"
+    />
+  </div>
+</section>

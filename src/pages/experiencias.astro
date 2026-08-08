@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import RegionTabs from "../components/RegionTabs.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import LeafVeinPattern from "../components/LeafVeinPattern.astro";
+import Icon from "../components/Icon.astro";
+import { whatsappLink } from "../consts";
+
+const allDestinations = await getCollection("destinations");
+const regionOrder = ["pacifico", "amazonas", "caribe"];
+
+const groups = regionOrder.map((region) => ({
+  region,
+  destinations: allDestinations
+    .filter((d) => d.data.region === region)
+    .sort((a, b) => a.data.order - b.data.order),
+}));
+---
+
+<Layout
+  title="Experiencias de Naturaleza en Colombia"
+  description="Viajes de naturaleza para viajeros de Bogotá, Cali y toda Colombia: Pacífico, Amazonas y Caribe. Experiencias a medida y salidas grupales."
+>
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20">
+      <span class="inline-flex items-center gap-2 rounded-full border border-forest-200 bg-forest-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-forest-700">
+        <Icon name="compass" class="h-3.5 w-3.5" />
+        Tres regiones, tres ecosistemas
+      </span>
+      <h1 class="mt-5 font-display text-4xl text-forest-900 sm:text-5xl">
+        Viajes a tu ritmo, para conectar y entender la naturaleza en Colombia
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-ink-700/80 sm:text-base">
+        Cada experiencia se diseña según tu tiempo, tus intereses y tu ritmo. Explora Colombia a
+        través de sus regiones y ecosistemas.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <RegionTabs groups={groups} />
+  </section>
+
+  <section class="relative overflow-hidden bg-forest-900">
+    <LeafVeinPattern class="text-white/10" />
+    <div class="relative mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white">
+        <Icon name="leaf" class="h-6 w-6" />
+      </div>
+      <h2 class="mt-5 font-display text-3xl text-white">¿Buscas algo diferente?</h2>
+      <p class="mt-4 text-sm leading-relaxed text-sand-100/85">
+        Diseñamos contigo una experiencia según el tiempo, el ritmo y la forma en la que quieres
+        vivir el territorio.
+      </p>
+      <WhatsAppButton
+        href={whatsappLink(
+          "Hola Biodestinos 🌿, quiero contarles mi idea de viaje.\n\nMi nombre es: \nMi número de contacto es: \nY soy de la ciudad de: ",
+        )}
+        label="Cuéntanos tu idea de viaje"
+        class="mt-8"
+      />
+    </div>
+  </section>
+</Layout>

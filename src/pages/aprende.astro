@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PlaceholderImage from "../components/PlaceholderImage.astro";
+import SectionWave from "../components/SectionWave.astro";
+import Icon from "../components/Icon.astro";
+
+const regions = [
+  {
+    name: "Región Pacífica",
+    body: "Un sistema dinámico donde el bosque, los ríos y el océano se conectan constantemente.",
+    variant: "water" as const,
+    icon: "wave" as const,
+  },
+  {
+    name: "Región Amazónica",
+    body: "El pulmón que regula el clima y sostiene vida a gran escala.",
+    variant: "forest" as const,
+    icon: "tree" as const,
+  },
+  {
+    name: "Región Andina",
+    body: "Montañas donde nace el agua y la altura transforma los ecosistemas.",
+    variant: "forest" as const,
+    icon: "mountain" as const,
+  },
+  {
+    name: "Región Caribe",
+    body: "Contrastes de clima, mar y tierra en un mismo territorio.",
+    variant: "sand" as const,
+    icon: "sun" as const,
+  },
+];
+
+// Placeholder: reemplazar por los links reales de descarga (Google Drive) de cada cartilla.
+const placeholderDownloadUrl = "#";
+---
+
+<Layout
+  title="Aprende con Biodestinos"
+  description="Colombia: sistemas que sostienen la vida. Cartillas educativas gratuitas sobre las regiones de Colombia."
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-28">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-forest-100 text-forest-700">
+      <Icon name="binoculars" class="h-6 w-6" />
+    </div>
+    <h1 class="mt-5 font-display text-4xl text-forest-900 sm:text-5xl">
+      Colombia: sistemas que sostienen la vida
+    </h1>
+    <p class="mt-5 text-sm leading-relaxed text-ink-700/80 sm:text-base">
+      Colombia es uno de los países más biodiversos del mundo. Entender la importancia de sus
+      territorios es el primer paso para viajar de forma consciente.
+    </p>
+    <p class="mt-4 flex items-center justify-center gap-2 font-semibold text-forest-700">
+      <Icon name="download" class="h-4 w-4" />
+      ¡Descárgalas totalmente gratis!
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        regions.map((region, i) => (
+          <div
+            class:list={[
+              "group overflow-hidden border border-sand-200 bg-white transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-forest-900/5",
+              i % 2 === 0
+                ? "rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg"
+                : "rounded-tl-lg rounded-br-lg rounded-tr-[2.5rem] rounded-bl-[2.5rem]",
+            ]}
+          >
+            <div class="relative">
+              <PlaceholderImage label={`Foto: ${region.name}`} aspect="16/9" variant={region.variant} shape="none" />
+              <span class="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-forest-700 shadow-sm backdrop-blur-sm">
+                <Icon name={region.icon} class="h-4.5 w-4.5" />
+              </span>
+            </div>
+            <div class="p-6">
+              <h2 class="font-display text-xl text-forest-900">{region.name}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-ink-700/80">{region.body}</p>
+              <a
+                href={placeholderDownloadUrl}
+                class="mt-5 inline-flex items-center gap-2 rounded-full bg-forest-600 px-6 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-forest-700"
+              >
+                <Icon name="download" class="h-4 w-4" />
+                Descarga aquí
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <SectionWave from="bg-sand-50" to="text-water-50" />
+  <section class="bg-water-50">
+    <div class="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6 sm:py-20">
+      <p class="font-display text-2xl text-forest-900">
+        Porque viajar no es solo llegar… también es comprender.
+      </p>
+    </div>
+  </section>
+</Layout>

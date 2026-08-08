@@ -1,0 +1,64 @@
+---
+import WhatsAppButton from "./WhatsAppButton.astro";
+import Icon from "./Icon.astro";
+import { whatsappLink } from "../consts";
+
+interface Props {
+  tier: {
+    name?: string;
+    duration?: string;
+    price: string;
+    priceNote?: string;
+    highlights: string[];
+  };
+  destinationTitle: string;
+  popular?: boolean;
+}
+
+const { tier, destinationTitle, popular = false } = Astro.props;
+
+const message = `Hola Biodestinos 🌿, quiero reservar la experiencia "${destinationTitle}"${
+  tier.name ? ` - ${tier.name}` : ""
+}.\n\nMi nombre es: \nMi número de contacto es: \nY soy de la ciudad de: `;
+---
+
+<div
+  class:list={[
+    "relative flex flex-col rounded-tl-2xl rounded-br-2xl rounded-tr-lg rounded-bl-lg border bg-white p-6 transition-all hover:-translate-y-1",
+    popular ? "border-forest-500 shadow-lg shadow-forest-900/10" : "border-sand-200",
+  ]}
+>
+  {
+    popular && (
+      <span class="absolute -top-3 left-6 rounded-full bg-forest-600 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-white shadow-sm">
+        Más elegido
+      </span>
+    )
+  }
+
+  {tier.name && <h3 class="font-display text-lg text-forest-900">{tier.name}</h3>}
+  {
+    tier.duration && (
+      <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-water-600">
+        <Icon name="calendar" class="h-3.5 w-3.5" />
+        {tier.duration}
+      </p>
+    )
+  }
+
+  <p class="mt-4 text-2xl font-semibold text-forest-800">{tier.price}</p>
+  {tier.priceNote && <p class="mt-1 text-xs text-ink-700/60">{tier.priceNote}</p>}
+
+  <ul class="mt-4 flex-1 space-y-2.5 text-sm text-ink-700/80">
+    {
+      tier.highlights.map((h) => (
+        <li class="flex items-start gap-2">
+          <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
+          {h}
+        </li>
+      ))
+    }
+  </ul>
+
+  <WhatsAppButton href={whatsappLink(message)} label="Reservar ahora" class="mt-6 w-full" />
+</div>

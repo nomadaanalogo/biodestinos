@@ -1,0 +1,53 @@
+---
+import Icon from "./Icon.astro";
+import PaperTexture from "./PaperTexture.astro";
+import { whatsappLink } from "../consts";
+---
+
+<section class="relative overflow-hidden">
+  <PaperTexture opacity={0.1} />
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <h2 class="text-center font-display text-3xl text-forest-900">Dos formas de explorar ecosistemas</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="relative overflow-hidden rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg border border-sand-200 bg-white p-8">
+        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-forest-600 text-white">
+          <Icon name="backpack" class="h-5 w-5" />
+        </div>
+        <h3 class="mt-5 font-display text-xl text-forest-900">Experiencias a medida</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-700/80">
+          Viajes diseñados para explorar distintos ecosistemas de Colombia según tu forma de
+          viajar, tu tiempo y tus intereses.
+        </p>
+        <a
+          href="/experiencias"
+          class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-forest-700"
+        >
+          Empezar a planear mi viaje
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="relative overflow-hidden rounded-tl-lg rounded-br-lg rounded-tr-[2.5rem] rounded-bl-[2.5rem] border border-dashed border-sand-300 bg-sand-100/60 p-8">
+        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-sand-200 text-forest-800">
+          <Icon name="users" class="h-5 w-5" />
+        </div>
+        <h3 class="mt-5 font-display text-xl text-forest-900">Experiencias grupales</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-700/80">
+          Salidas en fechas específicas hacia territorios seleccionados, pensadas para vivir los
+          ecosistemas de forma compartida.
+        </p>
+        <a
+          href={whatsappLink(
+            "Hola Biodestinos 🌿, quiero unirme a la lista de espera de experiencias grupales.\n\nMi nombre es: \nMi número de contacto es: \nY soy de la ciudad de: ",
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center gap-2 rounded-full bg-sand-200 px-6 py-3 text-sm font-semibold text-forest-800 transition-all hover:-translate-y-0.5 hover:bg-sand-300"
+        >
+          Unirme a la lista de espera
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

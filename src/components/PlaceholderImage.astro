@@ -1,0 +1,49 @@
+---
+import Icon from "./Icon.astro";
+import TopoPattern from "./TopoPattern.astro";
+
+interface Props {
+  label: string;
+  aspect?: string; // e.g. "16/9", "4/5", "1/1"
+  variant?: "forest" | "water" | "sand";
+  shape?: "organic" | "square" | "none";
+  class?: string;
+}
+
+const { label, aspect = "4/3", variant = "forest", shape = "organic", class: className = "" } = Astro.props;
+
+const gradients: Record<string, string> = {
+  forest: "from-forest-400 to-forest-800",
+  water: "from-water-400 to-water-800",
+  sand: "from-sand-300 to-forest-600",
+};
+
+const shapes: Record<string, string> = {
+  organic: "rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg",
+  square: "rounded-2xl",
+  none: "rounded-none",
+};
+---
+
+<div
+  class:list={[
+    "group relative flex items-center justify-center overflow-hidden bg-linear-to-br text-center",
+    gradients[variant],
+    shapes[shape],
+    className,
+  ]}
+  style={`aspect-ratio: ${aspect};`}
+  role="img"
+  aria-label={label}
+>
+  <TopoPattern class="text-white/20" />
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(255,255,255,0.3),transparent_55%)]"></div>
+
+  <Icon name="camera" class="relative h-8 w-8 text-white/60" />
+
+  <span
+    class="absolute bottom-3 left-3 right-3 rounded-full bg-black/35 px-3 py-1.5 text-left text-[0.65rem] font-medium leading-snug text-white/90 backdrop-blur-sm sm:text-xs"
+  >
+    {label}
+  </span>
+</div>

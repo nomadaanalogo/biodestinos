@@ -1,0 +1,164 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FaqAccordion from "../components/FaqAccordion.astro";
+import Icon from "../components/Icon.astro";
+
+const categoryIcons: Record<string, "leaf" | "compass" | "wallet" | "chat-bubble"> = {
+  "Sobre Biodestinos": "leaf",
+  "Sobre las experiencias": "compass",
+  "Pagos, inscripciones y cancelaciones": "wallet",
+  "Contacto y soporte": "chat-bubble",
+};
+
+const topFaqs = [
+  {
+    q: "¿Quién guía los viajes?",
+    a: "Trabajamos con guías y operadores locales expertos en cada territorio, seleccionados para que cada experiencia cumpla el mismo estándar de calidad, sin importar quién la lleve.",
+  },
+  {
+    q: "¿Es más caro que un tour tradicional?",
+    a: "El precio incluye grupos reducidos, planeación con criterio real y un impacto directo en la comunidad y el ecosistema visitado. No es el mismo producto que un tour masivo, así que no se compara igual.",
+  },
+  {
+    q: "¿Cómo reservo mi cupo?",
+    a: "Escríbenos por WhatsApp o desde la sección \"Experiencias a medida\". Te respondemos en menos de 24 horas con disponibilidad real.",
+  },
+];
+
+const categories = [
+  {
+    title: "Sobre Biodestinos",
+    items: [
+      {
+        q: "¿Qué es Biodestinos?",
+        a: "Una agencia de viajes de naturaleza en Colombia que crea experiencias para conectar a las personas con los territorios. Vemos cada destino como un ecosistema que sostiene la vida, y buscamos que quien viaja pueda observar, entender y relacionarse con esos procesos de una forma más consciente.",
+      },
+      {
+        q: "¿Qué hace diferente a Biodestinos de otras agencias?",
+        a: "Diseñamos los viajes desde la comprensión del territorio, usando las ciencias biológicas y no solo una mirada turística, para ayudar a que las personas entiendan las conexiones del ecosistema y la importancia de conservarlo.",
+      },
+      {
+        q: "¿Cuál es el propósito de Biodestinos?",
+        a: "Que cada viaje sea una forma de encuentro, aprendizaje y cuidado, promoviendo un turismo consciente y una relación respetuosa con los ecosistemas y las comunidades.",
+      },
+      {
+        q: "¿Biodestinos trabaja con comunidades locales?",
+        a: "Sí. Trabajamos junto a operadores y actores locales, valorando el conocimiento del territorio y desarrollando un turismo responsable y conectado con la comunidad.",
+      },
+      {
+        q: "¿Cómo aporta Biodestinos a la conservación?",
+        a: "Generamos conciencia a través de las experiencias, y trabajamos para, a largo plazo, hacer aportes directos a proyectos de conservación en los territorios que visitamos.",
+      },
+      {
+        q: "¿Hacia dónde va Biodestinos a largo plazo?",
+        a: "Queremos convertirnos en un referente del turismo de naturaleza en Colombia y evolucionar hacia un modelo en el que el turismo apoye activamente el cuidado del territorio, el fortalecimiento comunitario y la generación de conocimiento sobre los ecosistemas.",
+      },
+      {
+        q: "¿Dónde opera Biodestinos?",
+        a: "Estamos basados en Palmira, Valle del Cauca, y operamos en regiones de alta biodiversidad de Colombia a través de alianzas locales.",
+      },
+    ],
+  },
+  {
+    title: "Sobre las experiencias",
+    items: [
+      {
+        q: "¿Cómo funcionan las experiencias de Biodestinos?",
+        a: "Cada experiencia está diseñada para vivir el territorio, no solo visitarlo, usando operadores y actividades locales que permiten entender las dinámicas naturales del lugar.",
+      },
+      {
+        q: "¿Los viajes son grupales o personalizados?",
+        a: "Ofrecemos ambas modalidades: viajes a medida y salidas grupales en fechas anunciadas.",
+      },
+      {
+        q: "¿Puedo personalizar un viaje?",
+        a: "Sí. Las experiencias se ajustan según lo que busques, el tiempo disponible y el tipo de conexión que quieras tener con el destino.",
+      },
+      {
+        q: "¿Cómo sé qué destino es el ideal para mí?",
+        a: "Contáctanos y te orientamos sobre el destino según tus preferencias (descanso, exploración, naturaleza) y lo que buscas en el viaje.",
+      },
+    ],
+  },
+  {
+    title: "Pagos, inscripciones y cancelaciones",
+    items: [
+      {
+        q: "¿Cómo reservo una experiencia?",
+        a: "El primer paso es contactarnos por nuestros canales; después de conocer tus objetivos de viaje te damos toda la información para completar la reserva.",
+      },
+      {
+        q: "¿Cómo funcionan los pagos?",
+        a: "Un pago inicial asegura la reserva y el saldo restante se completa antes del viaje; las condiciones específicas varían según la experiencia.",
+      },
+      {
+        q: "¿Puedo cancelar o modificar mi reserva?",
+        a: "Sí, pero las condiciones dependen del destino y del operador local; te damos todos los detalles antes de confirmar tu reserva.",
+      },
+    ],
+  },
+  {
+    title: "Contacto y soporte",
+    items: [
+      {
+        q: "¿Cómo puedo comunicarme con Biodestinos?",
+        a: "A través de WhatsApp o de los canales de contacto de la página web, donde te acompañamos en todo el proceso.",
+      },
+      {
+        q: "¿En cuánto tiempo responden?",
+        a: "Respondemos en horario de atención: lunes, miércoles a viernes de 9am a 1pm y de 2pm a 5pm; martes y sábado de 9am a 1pm. No hay atención domingos ni festivos.",
+      },
+      {
+        q: "¿Puedo resolver dudas antes de reservar?",
+        a: "Sí, escríbenos directamente y te ayudamos a tomar una decisión informada antes de comprometerte con la reserva.",
+      },
+    ],
+  },
+];
+
+const allFaqs = [...topFaqs, ...categories.flatMap((c) => c.items)];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: allFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Layout title="Preguntas frecuentes" description="Resolvemos las dudas más comunes sobre Biodestinos y sus experiencias de viaje en Colombia.">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-forest-100 text-forest-700">
+      <Icon name="chat-bubble" class="h-6 w-6" />
+    </div>
+    <h1 class="mt-5 text-center font-display text-4xl text-forest-900 sm:text-5xl">Preguntas frecuentes</h1>
+
+    <div class="mt-12">
+      <FaqAccordion items={topFaqs} />
+    </div>
+
+    <div class="mt-12 space-y-12">
+      {
+        categories.map((category) => (
+          <div>
+            <h2 class="flex items-center gap-2.5 font-display text-xl text-forest-800">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-forest-600 text-white">
+                <Icon name={categoryIcons[category.title] ?? "leaf"} class="h-4 w-4" />
+              </span>
+              {category.title}
+            </h2>
+            <div class="mt-4">
+              <FaqAccordion items={category.items} />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

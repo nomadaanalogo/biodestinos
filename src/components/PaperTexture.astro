@@ -1,0 +1,19 @@
+---
+// Textura de papel real (foto provista por Biodestinos, con contraste realzado
+// para que se note), usada como overlay dentro de una sección con position: relative.
+// Pensada para fondos claros (sand/forest-50/water-50) — con "multiply" no se nota
+// sobre fondos oscuros, así que ahí no se usa.
+interface Props {
+  opacity?: number;
+  class?: string;
+}
+
+const { opacity = 0.14, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={["pointer-events-none absolute inset-0 mix-blend-multiply", className]}
+  style={`opacity:${opacity}; background-image:url("/textura-papel.jpg"); background-size:420px auto; background-repeat:repeat;`}
+  aria-hidden="true"
+>
+</div>

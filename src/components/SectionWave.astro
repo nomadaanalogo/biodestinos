@@ -1,0 +1,15 @@
+---
+// Separador recto entre secciones (línea fina en vez de curva orgánica).
+interface Props {
+  from: string; // clase bg-* que iguala el color de la sección anterior
+  to: string; // clase text-* que da el color de la línea (usa currentColor)
+  flip?: boolean; // conservado por compatibilidad con los usos existentes; sin efecto visual
+  class?: string;
+}
+
+const { from, to, class: className = "" } = Astro.props;
+---
+
+<div class:list={[from, className]} aria-hidden="true">
+  <div class:list={[to, "h-px w-full"]} style="background-color: currentColor; opacity: 0.18"></div>
+</div>

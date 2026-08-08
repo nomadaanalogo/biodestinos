@@ -1,0 +1,22 @@
+---
+// Líneas de contorno tipo mapa topográfico: textura de fondo sutil para secciones oscuras,
+// reforzando la idea de "leer el territorio" que es la marca de Biodestinos.
+interface Props {
+  class?: string;
+}
+
+const { class: className = "text-white/10" } = Astro.props;
+---
+
+<svg
+  class:list={["pointer-events-none absolute inset-0 h-full w-full", className]}
+  preserveAspectRatio="none"
+  viewBox="0 0 800 600"
+  aria-hidden="true"
+>
+  <path d="M-20 80 C 150 20, 300 140, 500 70 S 780 30 860 90" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+  <path d="M-20 180 C 150 120, 320 240, 520 170 S 780 130 860 190" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+  <path d="M-20 300 C 150 240, 320 360, 520 290 S 780 250 860 310" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+  <path d="M-20 420 C 150 360, 320 480, 520 410 S 780 370 860 430" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+  <path d="M-20 520 C 150 460, 320 580, 520 510 S 780 470 860 530" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+</svg>
