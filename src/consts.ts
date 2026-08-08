@@ -15,6 +15,9 @@ export const RNT_URL = "https://rnt.confecamaras.co/establecimientos";
 export const AREA_SERVED = ["Bogotá", "Cali", "Palmira", "Ibagué", "Pereira", "Valle del Cauca", "Colombia"];
 export const BUSINESS_CITY = "Palmira";
 export const BUSINESS_REGION = "Valle del Cauca";
+export const MAPS_URL = "https://maps.app.goo.gl/9U46vD9ZdptyY75N6";
+export const GEO_LAT = 3.5307632;
+export const GEO_LNG = -76.2963095;
 
 export const SOCIAL_LINKS = {
   whatsapp: `https://wa.me/${WHATSAPP_NUMBER}`,

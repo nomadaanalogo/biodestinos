@@ -1,7 +1,8 @@
 ---
-import { RNT_NUMBER, RNT_URL, SITE_NAME, SOCIAL_LINKS } from "../consts";
+import { BUSINESS_CITY, BUSINESS_REGION, MAPS_URL, RNT_NUMBER, RNT_URL, SITE_NAME, SOCIAL_LINKS } from "../consts";
 import Logomark from "./Logomark.astro";
 import LeafVeinPattern from "./LeafVeinPattern.astro";
+import Icon from "./Icon.astro";
 ---
 
 <footer class="relative overflow-hidden border-t border-sand-200 bg-forest-900 text-sand-100">
@@ -17,6 +18,15 @@ import LeafVeinPattern from "./LeafVeinPattern.astro";
         <p class="mt-3 max-w-xs text-sm leading-relaxed text-sand-200/80">
           Viajes diseñados para entender los ecosistemas que sostienen la vida en Colombia.
         </p>
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 flex items-center gap-1.5 text-sm text-sand-200/80 transition-colors hover:text-white"
+        >
+          <Icon name="map-pin" class="h-4 w-4 shrink-0" />
+          {BUSINESS_CITY}, {BUSINESS_REGION}
+        </a>
       </div>
 
       <div class="flex flex-col gap-2 text-sm">

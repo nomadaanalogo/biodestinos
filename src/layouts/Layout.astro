@@ -11,6 +11,9 @@ import {
   AREA_SERVED,
   BUSINESS_CITY,
   BUSINESS_REGION,
+  MAPS_URL,
+  GEO_LAT,
+  GEO_LNG,
   SOCIAL_LINKS,
   WHATSAPP_NUMBER,
 } from "../consts";
@@ -53,6 +56,12 @@ const organizationSchema = {
     addressRegion: BUSINESS_REGION,
     addressCountry: "CO",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: GEO_LAT,
+    longitude: GEO_LNG,
+  },
+  hasMap: MAPS_URL,
   areaServed: AREA_SERVED.map((name) => ({ "@type": "AdministrativeArea", name })),
   sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook],
   contactPoint: {
