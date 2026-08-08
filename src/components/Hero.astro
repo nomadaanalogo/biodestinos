@@ -7,17 +7,17 @@ import { whatsappLink } from "../consts";
 const facts = [
   {
     text: "Cada año las ballenas jorobadas viajan más de 8.000 km desde la Antártida hasta el Pacífico Colombiano para reproducirse y tener sus crías en las aguas cálidas.",
-    image: "/hero/hero-ballena.jpg",
+    image: "/hero/hero-ballena.webp",
     alt: "Ballena jorobada saltando en el Pacífico",
   },
   {
     text: "Más de 14.000 flamencos rosados llegan cada año al Santuario Los Flamencos en La Guajira, volando desde Venezuela y Bonaire a más de 80 km/h para alimentarse en sus lagunas de aguas poco profundas.",
-    image: "/hero/hero-flamencos.jpg",
+    image: "/hero/hero-flamencos.webp",
     alt: "Bandada de flamencos rosados volando",
   },
   {
     text: "En los ríos que rodean Leticia habita el delfín rosado, el delfín de agua dulce más grande del mundo, capaz de medir 2,5 metros y de cambiar su color de gris a rosa intenso con la edad.",
-    image: "/hero/hero-delfin.jpg",
+    image: "/hero/hero-delfin.webp",
     alt: "Delfín rosado del Amazonas asomando en el río",
   },
 ];
@@ -33,6 +33,9 @@ const whatsappMessage = "Hola, vengo de la página web y quiero información de 
           src={f.image}
           alt={f.alt}
           data-hero-bg={i}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : "low"}
+          decoding="async"
           class:list={["hero-bg-img", i === 0 && "is-active"]}
         />
       ))
