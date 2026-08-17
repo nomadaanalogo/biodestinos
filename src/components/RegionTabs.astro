@@ -17,7 +17,7 @@ const regionIcons: Record<string, "wave" | "tree" | "sun"> = {
 };
 ---
 
-<div class="region-tabs">
+<div class="region-tabs" id="region-tabs">
   <div class="flex flex-wrap justify-center gap-3" role="tablist" aria-label="Regiones de Colombia">
     {
       groups.map((g, i) => (
@@ -66,25 +66,34 @@ const regionIcons: Record<string, "wave" | "tree" | "sun"> = {
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-tab-target]");
   const panels = document.querySelectorAll<HTMLElement>("[data-tab-panel]");
 
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.tabTarget;
+  const selectRegion = (target: string | undefined) => {
+    const btn = Array.from(buttons).find((b) => b.dataset.tabTarget === target);
+    if (!btn) return;
 
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.tabPanel !== target;
-      });
-
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute("aria-selected", String(active));
-        b.classList.toggle("border-forest-600", active);
-        b.classList.toggle("bg-forest-600", active);
-        b.classList.toggle("text-white", active);
-        b.classList.toggle("shadow-sm", active);
-        b.classList.toggle("border-sand-300", !active);
-        b.classList.toggle("bg-white", !active);
-        b.classList.toggle("text-ink-700", !active);
-      });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.tabPanel !== target;
     });
+
+    buttons.forEach((b) => {
+      const active = b === btn;
+      b.setAttribute("aria-selected", String(active));
+      b.classList.toggle("border-forest-600", active);
+      b.classList.toggle("bg-forest-600", active);
+      b.classList.toggle("text-white", active);
+      b.classList.toggle("shadow-sm", active);
+      b.classList.toggle("border-sand-300", !active);
+      b.classList.toggle("bg-white", !active);
+      b.classList.toggle("text-ink-700", !active);
+    });
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => selectRegion(btn.dataset.tabTarget));
   });
+
+  const initialRegion = window.location.hash.replace("#", "");
+  if (initialRegion) {
+    selectRegion(initialRegion);
+    document.getElementById("region-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 </script>

@@ -1,9 +1,16 @@
 ---
-import { NAV_LINKS, SITE_NAME } from "../consts";
+import { NAV_LINKS, REGION_LABELS, SITE_NAME } from "../consts";
 import Logomark from "./Logomark.astro";
 import Icon from "./Icon.astro";
 
 const path = Astro.url.pathname;
+
+const regionIcons = {
+  pacifico: "wave",
+  amazonas: "tree",
+  caribe: "sun",
+} as const;
+const regions = Object.keys(REGION_LABELS) as (keyof typeof regionIcons)[];
 ---
 
 <header class="sticky top-0 z-50 border-b border-sand-200 bg-sand-50/90 backdrop-blur">
@@ -19,7 +26,36 @@ const path = Astro.url.pathname;
       {
         NAV_LINKS.map((link) => {
           const active = path === link.href || path.startsWith(link.href + "/");
-          return (
+          const isExperiencias = link.href === "/experiencias";
+          return isExperiencias ? (
+            <div class="group relative">
+              <a
+                href={link.href}
+                class:list={[
+                  "flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-forest-700",
+                  active ? "text-forest-700" : "text-ink-700",
+                ]}
+              >
+                <Icon
+                  name={link.icon}
+                  class:list={["h-4 w-4", active ? "text-forest-600" : "text-forest-400"]}
+                />
+                {link.label}
+                <Icon name="chevron-down" class="h-3.5 w-3.5 text-ink-700/50 transition-transform group-hover:rotate-180" />
+              </a>
+              <div class="invisible absolute left-0 top-full z-20 w-52 translate-y-1 rounded-xl border border-sand-200 bg-white p-1.5 opacity-0 shadow-lg shadow-forest-900/10 transition-all group-hover:visible group-hover:translate-y-2 group-hover:opacity-100">
+                {regions.map((region) => (
+                  <a
+                    href={`/experiencias#${region}`}
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink-700 transition-colors hover:bg-forest-50 hover:text-forest-700"
+                  >
+                    <Icon name={regionIcons[region]} class="h-4 w-4 text-forest-500" />
+                    {REGION_LABELS[region]}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
             <a
               href={link.href}
               class:list={[
@@ -64,6 +100,19 @@ const path = Astro.url.pathname;
           </a>
         ))
       }
+      <div class="ml-6 mt-1 flex flex-col gap-1 border-l border-sand-200 pl-3">
+        {
+          regions.map((region) => (
+            <a
+              href={`/experiencias#${region}`}
+              class="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-700/80 hover:bg-sand-100"
+            >
+              <Icon name={regionIcons[region]} class="h-3.5 w-3.5 text-forest-400" />
+              {REGION_LABELS[region]}
+            </a>
+          ))
+        }
+      </div>
     </nav>
   </div>
 </header>
